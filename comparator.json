@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Erdos954",
+  "theorem_names": [
+    "Erdos954.rosen_spec",
+    "Erdos954.count_spec",
+    "Erdos954.lower_bound",
+    "Erdos954.seven_sixths",
+    "Erdos954.at_six",
+    "Erdos954.equality_iff",
+    "Erdos954.maximum_ratio",
+    "Erdos954.ratio_separated",
+    "Erdos954.liminf_ratio",
+    "Erdos954.limsup_ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

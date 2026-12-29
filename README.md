@@ -30,6 +30,8 @@ lake env leanchecker --fresh Erdos954
 
 The project pins Lean 4.37.0 and [all dependencies](lake-manifest.json). In the namespace `Erdos954`, `rosen_spec` verifies the greedy rule and `count_spec` the unrestricted count. See `seven_sixths`, `equality_iff`, `optimal`, `maximum_ratio`, `ratio_separated`, `liminf_ratio` and `limsup_ratio`. Only `propext`, `Classical.choice` and `Quot.sound` appear in their axiom dependencies.
 
+For Palomar, [Challenge.lean](Challenge.lean) independently states ten results using only Mathlib. Its intentional `sorry` placeholders specify the goals in the [Comparator configuration](comparator.json). The solution module [Erdos954](Erdos954.lean) and its proof dependencies contain no placeholders and never import the challenge. To build both modules, run `lake build Challenge Erdos954` and expect warnings only in the challenge.
+
 ## Proof outline
 
 At a positive sequence term $y$, the pair $(0,y)$ fills a deficit of one, giving $R(y)=y$. Since $R(t)\ge t$, at most $y-t$ pairs have sums in $(t,y]$. Weighting these inequalities by differences of square roots controls the number of terms in short intervals.
@@ -42,4 +44,6 @@ At a positive sequence term $y$, the pair $(0,y)$ fills a deficit of one, giving
 
 [Definitions.lean](Erdos954/Definitions.lean) uses the four definitions from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/954.lean). [Sequence.lean](Erdos954/Sequence.lean) adapts proofs by Lopez, including arguments credited to DavidS416 and jgabel27. Both files include the applicable license notices.
 
-OpenAI Codex contributed to the mathematics, certificate search, Lean proofs, checks and writing. Floating-point search proposed witnesses. Lean checks the stored integers with `decide +kernel` and proves that the tests imply the bound. Reproduction requires no search program or external solver.
+OpenAI Codex contributed to the mathematics, certificate search, Lean proofs, checks and writing. Floating-point search proposed witnesses. Lean checks the stored integers with `decide +kernel` and proves that the tests imply the bound. Reproduction requires no search program or external solver. [Project metadata](formalization.yaml) records the source relationships, use of AI and scope of the checks. No independent human review is claimed.
+
+The project uses the [Apache License 2.0](LICENSE). The adapted portions credited to Javi Lopez retain their MIT notice in [Sequence.lean](Erdos954/Sequence.lean).

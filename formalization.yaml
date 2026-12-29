@@ -1,0 +1,125 @@
+version: "v0.4"
+
+project:
+  name: "An isolated maximum for Rosen’s sequence (Erdős problem 954)"
+  description: >-
+    Rosen’s greedy sequence starts at 0 and 1 and adds the first integer
+    at which the previous prefix has too few pairs. Let R(n) count index
+    pairs i ≤ j with j ≥ 1 and aᵢ + aⱼ ≤ n over the whole sequence.
+    We verify the greedy rule and the unrestricted count. For positive
+    integers n, 1 ≤ R(n)/n ≤ 7/6. Equality at the upper end occurs only at
+    n = 6, where R(6) = 7. At all other positive integers the ratio is
+    strictly below 233333/200000. Its limit inferior is 1 and its limit
+    superior is at most 233333/200000. The convergence and fourth-root
+    questions remain open.
+  authors: ["Yago Garcia-Arguelles"]
+  responsible_maintainers: ["Yago Garcia-Arguelles"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B34", "11B83"]
+
+sources:
+  - title: "Problems and results on combinatorial number theory. III"
+    authors: ["Paul Erdős"]
+    type: "paper"
+    location: "Lecture Notes in Mathematics 626 (1977), pp. 43–72, especially p. 71"
+    id: "https://users.renyi.hu/~p_erdos/1977-27.pdf#page=29"
+    relationship: "background"
+    note: "The question about Rosen's sequence, using the formulation that includes zero."
+  - title: "Erdős Problem #954"
+    authors: ["Thomas F. Bloom"]
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/954"
+    location: "https://www.erdosproblems.com/forum/thread/954"
+    relationship: "background"
+    note: "The corrected count includes pairs with one zero and omits the pair (0, 0)."
+  - title: "A uniform bound for Rosen's greedy pair count"
+    authors: ["Javi Lopez"]
+    type: "paper"
+    id: "https://github.com/Javilop/erdos-954-rosen/blob/08699bcd09e90d282cb800d372a9ef97fa2f5736/paper.tex"
+    relationship: "adapts"
+    note: >-
+      The uniform factor here is sharp. We adapt reset, triangle, row
+      and gap arguments used for the earlier square-root-of-two bound.
+      Lopez credits DavidS416, following jgabel27, for the triangular
+      jump and superadditivity.
+  - title: "A five-fourths bound for Rosen’s greedy pair count"
+    authors: ["OpenAI Codex", "Cinna Davis"]
+    type: "other"
+    id: "https://github.com/1337isnot1337/solved-conjectures/blob/9127eb70f0baf3d84e8305f0f786e1fc312a3b35/results/erdos-954-rosen-sequence/PROOF.md"
+    relationship: "background"
+    note: "Uniform factor 5/4 and upper limit at most 1.247 under the same convention."
+  - title: "Erdős Problem a Day review of Javi Lopez's submission on problem 954"
+    type: "web discussion"
+    id: "https://www.erdosproblemaday.com/submission/h8s78e"
+    relationship: "background"
+    note: >-
+      The review reported a maximum of 7/6 at 6 through 10^9.
+      The universal bound and separation here do not assume that computation.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c92e9b90b5f9d2f433d49516ab938480f6260764/FormalConjectures/ErdosProblems/954.lean"
+    relationship: "adapts"
+    note: "The four definitions are reproduced with new imports and new theorems. Apache-2.0."
+  - id: "https://github.com/Javilop/erdos-954-rosen/tree/08699bcd09e90d282cb800d372a9ef97fa2f5736"
+    relationship: "adapts"
+    note: "Sequence.lean adapts preliminary Lean arguments and retains the MIT notice."
+  - id: "https://github.com/Dominik-O22/erdos954-lean/tree/0f8896209e58391a9b209720db4155982dcc926e"
+    relationship: "other"
+    note: "Comparison with an eventual upper bound of 1.95 and work on gaps."
+  - id: "https://github.com/1337isnot1337/solved-conjectures/blob/f340a6aca5b6286cc12b983e7a606b575ee6c000/results/erdos-954-rosen-sequence/FORMALIZATION.md"
+    relationship: "other"
+    note: "Farzan Ahmed Hossain with Claude formalized the five-fourths bound and accompanying estimates."
+  - id: "https://github.com/yagogd/erdos-954-lean/tree/876d7ae5e1b1f4979cdbf4e0df9df99c8d468219"
+    relationship: "builds-on"
+    note: "The first public version of this same development. The proof modules are unchanged."
+
+status:
+  scope: >-
+    The bound in integers includes zero, where both sides vanish. All
+    ratios in the extremal statements require positive integers. The
+    excluded maximizer in the strict bound is 6. The finite prefix
+    checks and real-variable bounds together cover every integer.
+    No unproved hypothesis on density, gaps or asymptotic growth is used.
+    The project does not establish convergence to 1 or the fourth-root
+    error estimate for every positive epsilon.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra", "Earlier Codex runs, versions unconfirmed"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Mathematical exploration, certificate search, implementation in
+        Lean 4, local checks using Lake, leanchecker and Python, and writing.
+        GPT-6.3 Astra integrated the separation and limit statements,
+        checked the release and prepared the comparison.
+  spend_usd: "not tracked"
+  notes: >-
+    The human maintainer directed the project and requested verification
+    and publication. Codex carried out substantial mathematical and
+    implementation work. Floating-point search proposed integer witnesses.
+    Lean checks the stored data by kernel reduction and proves the real
+    estimates and coverage. No search program or external solver is assumed.
+
+fidelity:
+  divergences: >-
+    The definitions match Formal Conjectures. The project proves partial
+    results for the same sequence. The proof of the sharp constant,
+    its isolation and the improved upper limit is the contribution of
+    this development. No claim of priority is made.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The agent compared definitions against Formal Conjectures, checked
+    axiom dependencies and replayed the proof in a fresh Lean environment.
+    Separate exact computations checked the finite count through 1,012,028
+    and the 14,034 leaves of the covering certificate. No independent
+    human review is claimed. Only the standalone comparison statements
+    in Challenge.lean use deliberate placeholders.

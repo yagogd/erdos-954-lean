@@ -1,7 +1,7 @@
 name = "erdos-954-lean"
 version = "1.0.0"
 defaultTargets = ["Erdos954"]
-moreLeanArgs = ["-s65536", "-DwarningAsError=true"]
+moreLeanArgs = ["-s65536"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,8 @@ rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
 
 [[lean_lib]]
 name = "Erdos954"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
