@@ -38,6 +38,10 @@ At a positive sequence term $y$, the pair $(0,y)$ fills a deficit of one, giving
 
 [Packed integer arithmetic](Erdos954/Prefix.lean) verifies 1,600 positive terms and proves the finite bound through 1,012,028. For larger $n$, put $s=n-y$ with $y$ the last term at most $n$. [Exterior estimates](Erdos954/Bounds.lean) leave $3y<100s<32y$. [Comparing rows of pairs](Erdos954/Rows.lean) at three cutoffs reduces this range to four real parameters. [The checker](Erdos954/Checker.lean) verifies that [14,034 boxes](Erdos954/Certificate.lean) cover the region. Each box is impossible or admits an estimate throughout. [Summation](Erdos954/Central.lean) gives the uniform gap.
 
+## Related research
+
+[Inverse Erdős–Fuchs estimates and extremal gaps in additive sequences](https://hexagonmath.org/2612.11532) (Yago García-Argüelles, Hexagon) uses the same pair count for any strictly increasing sequence of nonnegative integers starting at zero. It shows how bounds on $R(n)-n$ limit the size and frequency of gaps between consecutive terms. The paper comes with a separate Lean 4 project.
+
 ## Prior work and provenance
 
 [Dominik-O22](https://github.com/Dominik-O22/erdos954-lean) proved an eventual factor of 1.95. [Javi Lopez](https://github.com/Javilop/erdos-954-rosen/tree/08699bcd09e90d282cb800d372a9ef97fa2f5736) proved a uniform factor of $\sqrt{2}$. The [Erdős Problem a Day review](https://www.erdosproblemaday.com/submission/h8s78e) observed the maximum at 6 through $10^9$. [OpenAI Codex and Cinna Davis](https://itsdavis.com/solved-conjectures/results/erdos-954-rosen-sequence/proof/) proved a uniform factor of $5/4$ and a limit superior at most $1.247$, [formalized by Farzan Ahmed Hossain with Claude](https://github.com/1337isnot1337/solved-conjectures/blob/f340a6aca5b6286cc12b983e7a606b575ee6c000/results/erdos-954-rosen-sequence/FORMALIZATION.md).
